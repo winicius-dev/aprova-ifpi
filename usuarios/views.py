@@ -152,7 +152,9 @@ def ranking(request):
     ranking = User.objects.annotate(
         total_xp=Sum('questaorespondida__xp_ganho')
     ).order_by('-total_xp', 'first_name')
-
+    for r in ranking:
+        xp = r.total_xp or 0
+        r.level = xp // 40
     return render(request, 'ranking.html', {'ranking': ranking})
 
 @login_required(login_url="/auth/login/")

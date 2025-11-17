@@ -108,7 +108,7 @@
                     </td>
                     <td>{{ registro.first_name  }}</td>
                     <td>{{ registro.total_xp|default:0 }}</td>
-                    <td>{% widthratio registro.total_xp|default:0 40 1 as level_calc %}{{ level_calc }}</td>
+                    <td>{{ registro.level }}</td>
                 </tr>
                 {% empty %}
                 <tr>
